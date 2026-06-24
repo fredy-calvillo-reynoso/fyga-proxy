@@ -1,11 +1,11 @@
 // api/deezer.js — Proxy Vercel hacia Deezer API (resuelve CORS)
 
 export default async function handler(req, res) {
-  const { q } = req.query;
+  const { q, limit = 30 } = req.query;
 
   const url = q
-    ? `https://api.deezer.com/search?q=${encodeURIComponent(q)}`
-    : `https://api.deezer.com/chart/0/tracks`;
+    ? `https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=${limit}`
+    : `https://api.deezer.com/chart/0/tracks?limit=${limit}`;
 
   try {
     const response = await fetch(url);
